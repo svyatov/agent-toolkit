@@ -1,0 +1,35 @@
+# Antigravity live verification map
+
+Read when Antigravity (App, CLI, or IDE) is selected. This is a fetch procedure, not a dated normative snapshot. Fetch the sources below on every audit; derive findings from their current text and record access date and surface/CLI qualifications.
+
+## Sources and package selection
+
+Start with https://antigravity.google/llms.txt, then fetch https://antigravity.google/docs/plugins.md, https://antigravity.google/docs/build-plugins.md, https://antigravity.google/docs/marketplace.md, https://antigravity.google/docs/customization-discovery.md, https://antigravity.google/docs/skills.md, and https://antigravity.google/schemas/v1/plugin.json. Conditionally fetch https://antigravity.google/docs/rules.md, https://antigravity.google/docs/hooks.md, https://antigravity.google/docs/mcp.md, https://antigravity.google/docs/subagents.md, https://antigravity.google/docs/cli/reference.md, https://antigravity.google/docs/cli/headless.md, https://antigravity.google/docs/migration/claude-code.md, and https://antigravity.google/docs/changelog.md (bounded to recent releases under the relevant product heading) when those components, CLI commands, migration claims, or release-specific behaviors are present.
+
+Classify each package before applying rules:
+
+- **Native Antigravity plugin**: `.antigravity-plugin/plugin.json` (takes precedence over root `plugin.json`), root `plugin.json` without an `agent-plugins.org` `$schema`, or `.gemini-plugin/plugin.json`.
+- **Portable Agent Plugins**: root `plugin.json` declaring an `agent-plugins.org` `$schema`. Check portable schema conformance against the Agent Plugins spec and `agy plugin validate`'s `agentPluginsSpec` classification; do not conflate with native Antigravity manifest rules.
+- **Claude Code / Gemini CLI extension**: `.claude-plugin/plugin.json` or `gemini-extension.json` only. Antigravity does not load these natively as-is; `agy plugin install` and `agy plugin import` convert them. A Claude catalog alone does not establish native Antigravity conformance or Marketplace readiness. Select Antigravity only on native manifests, portable packages, `.agents/plugins.json`, explicit requests, or repository Antigravity support claims.
+
+## Distribution, manifests, and Marketplace readiness
+
+1. Antigravity distributes curated plugins through `antigravity-plugins-official` and `antigravity-plugins-partners`, and third-party plugins via local folders (`.agents/plugins/<name>/` or `~/.gemini/config/plugins/<name>/`), GitHub repository URLs (`agy plugin install https://github.com/<owner>/<repo>`), `.zip` archives, or discovery manifests (`plugins.json` with `entries`/`inherits`/`include_only`/`exclude`, one-level scan, no wildcards, no `~` expansion). Do not require a self-hosted `marketplace.json` unless Antigravity's fetched docs define one.
+2. Separate local/direct-GitHub plugin conformance from Antigravity Marketplace submission requirements using the fetched field table and `schemas/v1/plugin.json`. Check `name` format (lowercase kebab-case for CLI/Marketplace), `displayName`, `description`, `version`, bundled `logo` path/dimensions/format, `author`, `suggestedPrompts` (up to 3), and branding rules (no leading `"Antigravity"`, `"Gemini"`, `"Claude"`, or `"Cursor"` or suffixes like `"Plugin"`/`"MCP"`). Check `$schema` against `https://antigravity.google/schemas/v1/plugin.json` for native manifests.
+3. Verify README install commands (`agy plugin install`, `/plugin install`), `antigravity://` deep links, and Marketplace web links against fetched docs. Distinguish App, CLI, IDE, and Remote Agents capabilities when the repository makes surface-specific claims.
+
+## Components and multi-tool repositories
+
+1. Keep component directories and files at `<plugin-root>` even when the manifest sits at `.antigravity-plugin/plugin.json`: `skills/<name>/SKILL.md`, `mcp_config.json`, `hooks.json` directly at `<plugin-root>` (native plugins do not stage `hooks/hooks.json`), `agents/<name>.md` or `agents/<name>/agent.md`, `rules/AGENTS.md` or `rules/<rule>.md`, `scripts/`, and optional `README.md` (at root or `.antigravity-plugin/README.md`).
+2. Manifest `skills` paths are additive to default `skills/` (unlike Cursor's replacement). Check skill directory/name agreement and the 24 KB preloaded body warning threshold.
+3. For `rules/<rule>.md`, require YAML frontmatter with a valid `trigger` (`always_on`, `model_decision`, `glob`, `manual`), `description` for `model_decision`, and comma-separated string `globs` (not a YAML list) for `glob`.
+4. For `mcp_config.json`, check `mcpServers` entries, Streamable HTTP vs unsupported legacy SSE, `${PLUGIN_ROOT}` and `${PLUGIN_DATA}` usage (without duplicating them in `env`), `mcpServers.<server>.variables` placement (inside the server entry, not root), no committed plaintext `oauth.clientSecret`, and OAuth callback URIs if Remote Agents support is claimed.
+5. For `hooks.json`, check named top-level hook keys, grouped `{matcher, hooks}` for `PreToolUse`/`PostToolUse`, flat handler arrays for `SessionStart`/`PreInvocation`/`PostInvocation`/`Stop`, `type: "command"` only, relative script paths (working directory is `<plugin-root>`), and exit-0 JSON response semantics (non-zero exits fail open).
+6. For `agents/`, check `name`, `description`, `mainAgent`/`subagent`, `model`, `tools`, and `commandExecutionPolicy` against fetched docs; flag built-in name collisions.
+7. Multi-tool repositories: Antigravity intentionally ignores `.mcp.json`, `mcp.json`, root `AGENTS.md`/`GEMINI.md`, `hooks/hooks.json`, `commands/`, and a root `plugin.json` shadowed by `.antigravity-plugin/plugin.json`. Grade CI checks against the fetched multi-tool guidance (non-strict `agy plugin validate` or `--json` filtering of expected other-tool files) instead of treating other-tool files as blocking Antigravity errors.
+
+## Validator and passive inspection boundaries
+
+When `agy` is available on `PATH`, run `agy plugin validate --json <plugin-dir>` (add `--strict` for standalone Antigravity plugins; use non-strict or documented `--json` filtering for multi-tool repos). It accepts a plugin directory, `plugin.json`, `.zip`, GitHub URL, or Antigravity `marketplace.json` and reads without installing or running target code. Do not run `agy plugin validate` on Claude or Codex `marketplace.json` catalogs as a Claude/Codex validator. Confirm validator `error`, `warning`, and `note` findings against fetched docs before reporting.
+
+Optional `agy plugin list --json` and `agy agents` inspect installed local state only; missing CLI access leaves only dependent checks Not checked. During a passive audit do not run `agy plugin install`, `import`, `uninstall`, `enable`, or `disable`, copy plugins into `.agents/plugins/` or `~/.gemini/config/plugins/`, start MCP servers, or run hooks/scripts. `agy -p` / `--print` headless mode runs in `auto` mode by default where available and is not a passive validator. Offer runtime checks only as a separately scoped user opt-in.

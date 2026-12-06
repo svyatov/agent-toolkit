@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "verify-marketplace",
+  "displayName": "Verify Marketplace",
+  "version": "1.3.0",
+  "description": "Verify plugin marketplaces and plugins for Claude Code, Codex, Cursor IDE and CLI, OMP, and Antigravity against live official guidance: catalogs, manifests, layout, installation, and updates.",
+  "suggestedPrompts": [
+    "/verify-marketplace",
+    "Verify this plugin repository against current Claude Code, Codex, Cursor, OMP, and Antigravity guidance",
+    "Audit our plugin manifests and CI validation setup"
+  ],
+  "author": {
+    "name": "Leonid Svyatov",
+    "email": "leonid@svyatov.com",
+    "url": "https://www.svyatov.com"
+  },
+  "homepage": "https://github.com/svyatov/agent-toolkit",
+  "repository": "https://github.com/svyatov/agent-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "marketplace",
+    "plugins",
+    "audit",
+    "review",
+    "antigravity"
+  ]
+}

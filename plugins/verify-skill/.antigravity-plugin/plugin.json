@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "verify-skill",
+  "displayName": "Verify Skill",
+  "version": "1.7.0",
+  "description": "Verify skills against saved Agent Skills and host guidance, with live link and upstream checks. Self-checks and --refresh update the guidance.",
+  "suggestedPrompts": [
+    "/verify-skill self",
+    "Verify all skills in this repository against Agent Skills and Antigravity guidance",
+    "Audit a skill for spec conformance, broken links, and upstream drift"
+  ],
+  "author": {
+    "name": "Leonid Svyatov",
+    "email": "leonid@svyatov.com",
+    "url": "https://www.svyatov.com"
+  },
+  "homepage": "https://github.com/svyatov/agent-toolkit",
+  "repository": "https://github.com/svyatov/agent-toolkit",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "audit",
+    "review",
+    "freshness",
+    "antigravity"
+  ]
+}

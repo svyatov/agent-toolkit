@@ -5,9 +5,10 @@ license: MIT
 compatibility: >
   Requires file access. Live target checks and guidance refreshes require curl
   and network access to official Agent Skills, Claude Code, Codex, Cursor,
-  OMP documentation and relevant repositories.
-  OMP guidance refresh uses the available GitHub CLI (gh) for revision pinning;
-  without it, dependent refresh checks are Not checked. No CLI installation.
+  OMP, and Antigravity documentation and relevant repositories.
+  Uses available host CLIs only for their documented inspection scopes;
+  OMP guidance refresh uses the available GitHub CLI (gh) for revision pinning
+  (without it, dependent refresh checks are Not checked). No CLI installation.
   Read-only until the user approves fixes or saved-reference updates.
   No install and no dependencies.
 allowed-tools: Bash Read Grep Glob Edit
@@ -29,9 +30,10 @@ reference age alone never starts a download.
 Keep audits passive: inspect files and links, not target scripts, hooks,
 extensions or MCP execution. Do not register/install/update/remove plugins,
 copy them into active discovery roots or launch with `--plugin-dir`.
-Headless mode and install dry-run do not establish read-only behavior.
-Qualify CLI suggestions by actual host availability; Claude validation is
-only for Claude-format targets, not a universal Cursor or OMP validator.
+Headless mode (including `agy -p`) and install dry-run do not establish
+read-only behavior. Qualify CLI suggestions by actual host availability;
+Claude and `agy` validators apply only to their respective plugin formats,
+not as universal cross-host validators.
 
 Four axes:
 
@@ -85,7 +87,7 @@ When a prior record is supplied or available from this session's report, compare
 Resolve these files relative to this verifier's skill directory, not the
 target skill or working directory. Read only the rows needed for the target:
 
-Select hosts from the active host, explicit requests, target compatibility claims and enclosing manifests/catalogs. Plain "Cursor" selects separate Cursor IDE and Cursor CLI targets. Classify conventional skill/provider versus portable Agent Plugins (root `plugin.json` with an Agent Plugins schema) before applying host rules. Record the evidence for that classification; shared Agent Skills conformance always applies, but a conformance defect is not automatically a host load failure.
+Select hosts from the active host, explicit requests, target compatibility claims and enclosing manifests/catalogs. Plain "Cursor" selects separate Cursor IDE and Cursor CLI targets; note Antigravity App, CLI, and IDE separately where surface rules differ. Classify conventional skill/provider versus portable Agent Plugins (root `plugin.json` with an Agent Plugins schema) before applying host rules. Record the evidence for that classification; shared Agent Skills conformance always applies, but a conformance defect is not automatically a host load failure.
 
 | Condition | Reference |
 |---|---|
@@ -94,8 +96,9 @@ Select hosts from the active host, explicit requests, target compatibility claim
 | Codex discovery or distribution, including `agents/openai.yaml` or a Codex plugin catalog | [Codex](references/codex.md) |
 | Cursor IDE or CLI discovery, invocation or package claims | [Cursor](references/cursor.md), with IDE/CLI qualifications retained |
 | OMP discovery, visibility, resources or packages | [OMP](references/omp.md), with provider and pinned implementation identified |
+| Antigravity App, CLI, or IDE discovery, budgets, tools, or plugins | [Antigravity](references/antigravity.md), with surface qualifications retained |
 | A comparable source in `sources.json` | [GitHub comparisons](references/github.md) |
-| A self-check or explicit `--refresh` | [Refresh procedure](references/refresh.md), plus all six rule references: Agent Skills, Claude Code, Codex, Cursor, OMP and GitHub |
+| A self-check or explicit `--refresh` | [Refresh procedure](references/refresh.md), plus all seven rule references: Agent Skills, Claude Code, Codex, Cursor, OMP, Antigravity, and GitHub |
 
 Treat a target as a self-check when it is this verifier, or another installed
 or repository copy of the `verify-skill` skill. This includes a self-check
@@ -143,10 +146,7 @@ Check these categories, and find the governing reference rule first:
 
 Before marking a procedure checked, enumerate its documented input forms, successful and failed outcomes, and safety invariants. Trace each applicable case through the body, examples, and bundled helpers, recording its evidence or **Not checked** gap. When one branch violates an invariant, inspect the other branches and analogous operations governed by it before reporting. Reading every file is not evidence that every applicable case was checked; this pass remains passive.
 
-Shortcut: if `oss-kit:oss-skill` is installed, its bundled validator mechanizes
-the frontmatter subset. Locate it with the file search method from Step 1, never by a hardcoded version path,
-and take the highest version when several are installed. Compare the numbers,
-not the strings: `0.14.0` beats `0.9.0`.
+Shortcut: for Antigravity-format plugins when `agy` is on `PATH`, run `agy plugin validate --json <plugin root>` (with `--strict` for standalone plugins, or non-strict / filtered in multi-tool repos per [Antigravity](references/antigravity.md)). For Claude-format targets, if `oss-kit:oss-skill` is installed, its bundled validator mechanizes the frontmatter subset. Locate it with the file search method from Step 1, never by a hardcoded version path, and take the highest version when several are installed. Compare the numbers, not the strings: `0.14.0` beats `0.9.0`.
 
 ```
 ~/.claude/plugins/cache/*/*/*/skills/oss-skill/scripts/validate.mjs
@@ -170,12 +170,17 @@ Normal mode assesses compatibility with their dates, not today's latest host.
   for documented pre-approval only on Claude, and Claude explicit-only metadata
   only under its invocation rules. Use Codex YAML policy only for Codex.
   Cursor explicit invocation follows the documented surface and release.
-  OMP hiding controls advertising, not model authorization. Check shared
-  `license` and `compatibility` authoring guidance for distributed skills.
-- **Hand-rolled mechanisms that are now native, on Claude Code only.** Check
+  OMP hiding controls advertising, not model authorization. On Antigravity,
+  `disable-model-invocation: true` disables autonomous invocation while keeping
+  `/<name>`; also check the 24 KB body warning and 20,000-token customization
+  budget. Check shared `license` and `compatibility` authoring guidance for
+  distributed skills.
+- **Hand-rolled mechanisms that are now native.** On Claude Code, check
   available subagents, plan mode, `AskUserQuestion`, hooks and
-  `CLAUDE_PLUGIN_ROOT` against the Claude reference. Do not prescribe these
-  features on other hosts without an applicable selected rule.
+  `CLAUDE_PLUGIN_ROOT` against the Claude reference. On Antigravity, check
+  `invoke_subagent`, `run_workflow`, `ask_question`, `update_steps`, root
+  `hooks.json`, and `branch`/`share` workspaces against [Antigravity](references/antigravity.md).
+  Do not prescribe one host's native features on another without a selected rule.
 - **Native Claude features that fit, where the skill hand-rolls nothing.** The check
   above needs the skill to have reinvented something. This one does not. Read
   the procedure and ask which step the host could now carry. Most skills match
@@ -207,6 +212,9 @@ Normal mode assesses compatibility with their dates, not today's latest host.
   keys the selected reference lists.
 - **Other host/provider boundaries.** Apply Cursor discovery, invocation and
   CLI-warning rules without requiring Codex YAML or Claude tool features.
+  On Antigravity, distinguish native plugins, portable Agent Plugins, and
+  imported Claude plugins; undocumented `allowed-tools` or Codex YAML behavior
+  is Not checked, while `disable-model-invocation: true` aligns with Claude Code.
   On OMP distinguish conventional fields from the portable closed schema;
   reject unsupported portable keys only with the pinned validator evidence.
   Hidden OMP skills remain readable and explicitly invocable. Neither
@@ -250,9 +258,9 @@ checks **Not checked**. Live target evidence does not update saved references.
 - **Expensive doc URLs.** An HTML doc URL where the site serves `llms.txt` or
   the same page with an `.md` suffix. The `.md` variant costs a fraction of the
   context. Check for it before reporting.
-- **Contradicted claims.** Any statement about the spec, about Claude Code, or
-  about a tool that live target-specific evidence contradicts. Quote both lines in the
-  finding, the skill's and the upstream one.
+- **Contradicted claims.** Any statement about the spec, about a claimed host,
+  or about a tool that live target-specific evidence contradicts. Quote both
+  lines in the finding, the skill's and the upstream one.
 
 ## Step 6: Axis D, upstream drift
 

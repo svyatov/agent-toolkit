@@ -167,12 +167,14 @@ Each plugin carries its own version in `plugins/<name>/.claude-plugin/plugin.jso
 
 ### verify-marketplace
 
+- 1.3.0: add full Antigravity (App, CLI, IDE) verification support with a live verification map, `agy plugin validate` mechanized checks, multi-tool repository warning handling, passive-audit boundaries for `agy -p`, and a native `.antigravity-plugin/plugin.json` manifest.
 - 1.2.1: use publication evidence for version-drift findings instead of local commit timestamps, and preserve an existing pending version when applying follow-up fixes.
 - 1.2.0: verify Cursor IDE, Cursor CLI and OMP catalogs and packages against live first-party guidance, with effective host-specific discovery, installation/update boundaries and passive-audit reporting. Keep Claude Code and Codex checks scoped to applicable formats.
 - 1.1.0: a cwd with a plugin manifest and no catalog is verified as that plugin instead of prompting for a repo. A plugin whose `source` is the marketplace root gets its component directories validated, since the validator opens no skill file on that root, and the CI check reports a workflow that skips them. Version drift uses `git log -G`, because `-S` returned the commit that added the `version` key rather than the last bump. The SchemaStore lookup gets a `curl -sSL` command on the `www` host the old URL redirects to, and doc sections are located with one anchored grep per file. `/debrief-skill` found all of these in four recent runs.
 
 ### verify-skill
 
+- 1.7.0: add full Antigravity (App, CLI, IDE) support with saved official Antigravity guidance, discovery roots, 24 KB body and 20,000-token customization budget checks, native tool/workflow/hook checks, `agy plugin validate` shortcut, independent `--refresh` handling, and a native `.antigravity-plugin/plugin.json` manifest.
 - 1.6.3: compare pinned endpoint trees when an upstream branch rewinds or diverges. Check copies against local files and review forks and merges by upstream hunk. Pasted skills use a content hash as their audit key. Link checks distinguish required URLs from examples and templates. Move batch, discovery and comparison instructions into conditional references and refresh all six guidance files.
 - 1.6.2: check HTTP and transport success before diffing upstream content, and block source SHA advancement when required content is unavailable. Refresh all six guidance groups to 2026-11-12, including Claude invocation and content lifecycle, Codex listing configuration, OMP 18.19.0, and GitHub Markdown retrieval.
 

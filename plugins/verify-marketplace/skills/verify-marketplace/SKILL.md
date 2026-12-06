@@ -1,13 +1,13 @@
 ---
 name: verify-marketplace
-description: 'Verify plugin marketplaces for Claude Code, Codex, Cursor IDE and CLI, and OMP against live official guidance: catalogs, manifests, layout, installation, and updates.'
+description: 'Verify plugin marketplaces and plugins for Claude Code, Codex, Cursor IDE and CLI, OMP, and Antigravity against live official guidance: catalogs, manifests, layout, installation, and updates.'
 license: MIT
 compatibility: >
-  Requires curl and network access to official Claude Code, Codex, Cursor and
-  OMP documentation and repositories. Uses available host CLIs only for their
-  documented inspection scopes, never requires new CLIs or dependencies.
-  OMP source pinning uses the available GitHub CLI (gh); if unavailable,
-  dependent checks are Not checked.
+  Requires curl and network access to official Claude Code, Codex, Cursor,
+  OMP, and Antigravity documentation and repositories. Uses available host CLIs
+  only for their documented inspection scopes, never requires new CLIs or
+  dependencies. OMP source pinning uses the available GitHub CLI (gh); if
+  unavailable, dependent checks are Not checked.
   Read-only until the user approves a fix. No install.
 allowed-tools: Bash Read Grep Glob Edit
 disable-model-invocation: true
@@ -36,7 +36,7 @@ to it.
 | Trigger | Scope |
 |---|---|
 | A repo path, or no argument and the cwd holds a catalog | That repo |
-| A path to a `marketplace.json` | Resolve the root above `.claude-plugin/`, `.agents/plugins/`, `.cursor-plugin/` or `.omp-plugin/` |
+| A path to a `marketplace.json` | Resolve the root above `.claude-plugin/`, `.agents/plugins/`, `.cursor-plugin/`, or `.omp-plugin/` |
 | `owner/repo` | `git clone --depth 1` into a temp dir, verify, delete the clone |
 | No argument, no catalog, and a plugin manifest in the cwd | That plugin: Axes B to D, and Axis A reports the catalog it needs before anyone can install it |
 | No argument, no catalog, and no plugin manifest in the cwd | Ask which repo using the active host's question tool, or chat |
@@ -53,22 +53,31 @@ Inventory the repo using available file/search tools, in one batch:
 | `<plugin>/.codex-plugin/plugin.json` | Codex compatibility manifest |
 | `<plugin>/.cursor-plugin/plugin.json` | Cursor native manifest |
 | `<plugin>/.omp-plugin/plugin.json` | OMP native manifest; component-specific behavior still needs evidence |
+| `<plugin>/.antigravity-plugin/plugin.json` or `.gemini-plugin/plugin.json` | Antigravity native manifest (`.antigravity-plugin` takes precedence over root `plugin.json`) |
+| `<plugin>/plugin.json` (native Antigravity fields or Antigravity `$schema`) | Antigravity standalone native manifest |
+| `.agents/plugins.json` | Antigravity plugin discovery manifest |
 | `<plugin>/plugin.json` naming an agent-plugins.org `$schema` | Portable Agent Plugins manifest |
 
 Select hosts from catalogs/packages, explicit requests and repository support
 claims. A Claude catalog selects Claude Code, existing Codex compatibility
-checks and OMP's documented fallback checks. Native-only Cursor or OMP catalogs
-do not require foreign catalogs. Cursor requires its native catalog, a portable
-package, explicit request or support claim; imported Claude-plugin support alone
-does not establish general Claude marketplace acceptance. Plain "Cursor" selects
-separate IDE and CLI targets.
+checks and OMP's documented fallback checks. Native-only Cursor, OMP, or
+Antigravity targets do not require foreign catalogs. Cursor requires its native
+catalog, a portable package, explicit request or support claim; imported
+Claude-plugin support alone does not establish general Claude marketplace
+acceptance. Antigravity requires a native manifest, portable package,
+`.agents/plugins.json`, explicit request or support claim; Claude conversion on
+import does not establish native Antigravity conformance. Plain "Cursor" selects
+separate IDE and CLI targets; note Antigravity App, CLI, and IDE separately
+where surface rules differ.
 
 Classify each selected host's effective catalog and package/provider before
 applying rules. OMP uses native before Claude fallback, without merging.
 Cursor uses its native catalog; undocumented mixed-manifest precedence is
 Not checked. Read [Cursor's live map](references/cursor.md) when either Cursor
-surface is selected and [OMP's live map](references/omp.md) when OMP is selected.
-These independently installed references define the applicable fetch/check branches.
+surface is selected, [OMP's live map](references/omp.md) when OMP is selected,
+and [Antigravity's live map](references/antigravity.md) when Antigravity is
+selected. These independently installed references define the applicable
+fetch/check branches.
 
 Codex-native-only constraints on a compatible Claude catalog remain Consider
 where the fetched Codex guidance supports that distinction; suggest a native
@@ -95,9 +104,10 @@ curl -sSL -o "$T/codex-build.md"     https://developers.openai.com/plugins/build
 curl -sSL -o "$T/codex-errors.md"    https://developers.openai.com/plugins/deploy/submission-errors.md
 ```
 
-Fetch Cursor and OMP sources from their conditional maps in the same phase.
-OMP resolves one current upstream revision and pins all files to it, including
-the package version. A failed group leaves only dependent checks Not checked.
+Fetch Cursor, OMP, and Antigravity sources from their conditional maps in the
+same phase. OMP resolves one current upstream revision and pins all files to it,
+including the package version. A failed group leaves only dependent checks Not
+checked.
 
 The Claude Code pages can exceed 100 KB. Locate relevant headings with the
 available search tool, then read bounded sections to the next heading; do not
@@ -159,17 +169,24 @@ component inventory and token cost for an installed plugin, useful for a
 Consider finding on a heavy plugin, never required.
 
 Separate **static checks**, optional **installed-state inspection**, and
-**explicit opt-in runtime checks**. Available Cursor help/list commands and
-OMP list/doctor describe only their documented scopes; never use doctor `--fix`.
-No documented universal `agent plugin validate` or `omp plugin validate` exists
-in these contracts. Verify actual help before suggesting CLI commands.
+**explicit opt-in runtime checks**. When Antigravity is selected and `agy` is
+available on `PATH`, run `agy plugin validate --json <plugin dir>` (add
+`--strict` for standalone Antigravity plugins; use non-strict or documented
+JSON filtering in multi-tool repos per [Antigravity's live map](references/antigravity.md)).
+Do not run `agy plugin validate` on Claude or Codex `marketplace.json` files as
+a Claude/Codex validator. Available Cursor help/list commands, OMP list/doctor
+(never doctor `--fix`), and `agy plugin list --json` / `agy agents` describe
+only their documented scopes. No documented universal `agent plugin validate`
+or `omp plugin validate` exists in these contracts. Verify actual help before
+suggesting CLI commands.
 
-Passive audits never add/install/update/remove marketplaces or plugins, copy
-plugins into active discovery roots, launch with `--plugin-dir`, start MCP or
-execute hooks/scripts/extensions. Headless mode is not read-only. Install
-dry-run is not an unrestricted safe validator because package-manager paths
-can create state. Runtime execution requires separate approval and a bounded
-side-effect description; missing CLI access affects only dependent evidence.
+Passive audits never add/install/update/remove/import marketplaces or plugins,
+copy plugins into active discovery roots, launch with `--plugin-dir`, start MCP
+or execute hooks/scripts/extensions. Headless mode (including `agy -p`) is not
+read-only. Install dry-run is not an unrestricted safe validator because
+package-manager paths can create state. Runtime execution requires separate
+approval and a bounded side-effect description; missing CLI access affects only
+dependent evidence.
 
 ## Step 4: Axis A, catalog
 
@@ -177,9 +194,10 @@ For each catalog present, find the governing line in the fetched text first,
 then check:
 
 The bullets below are Claude/Codex checks only where the fetched host rule
-applies, not universal constraints. For Cursor and OMP, use their selected live
-map instead. Unsupported restrictions require affirmative schema/runtime
-evidence: omission from a summary table alone is Not checked, not rejection.
+applies, not universal constraints. For Cursor, OMP, and Antigravity, use their
+selected live map instead. Unsupported restrictions require affirmative
+schema/runtime evidence: omission from a summary table alone is Not checked,
+not rejection.
 
 - JSON parses. The required top-level fields for that host are present and
   non-empty. Take the list from the fetched page for each host.
@@ -221,7 +239,8 @@ and queuing excess. Preserve Claude capacity checks when on Claude; do not use
 its settings on other hosts. Unknown capacity means one worker; no delegation
 means sequential audits. Read-only workers return findings in their response.
 Give workers selected host/package classifications and fetched evidence.
-The following checks are Claude/Codex-scoped; apply Cursor/OMP maps for those hosts:
+The following checks are Claude/Codex-scoped; apply Cursor/OMP/Antigravity maps
+for those hosts:
 
 - The manifest parses. `name` follows the character rule and equals the
   directory name. `version` is semver. `description`, `author.name`,
@@ -255,8 +274,8 @@ The following checks are Claude/Codex-scoped; apply Cursor/OMP maps for those ho
   mark the check Not checked instead of inferring a release from local history.
 
 Close the axis with one line: "N skills not content-verified. Run
-`/verify-skill` on each." When `verify-skill` is installed, Glob the same roots
-it lists for itself and offer to dispatch it, one subagent per skill.
+`/verify-skill` on each." When `verify-skill` is installed, search the same
+roots it lists for itself and offer to dispatch it, one subagent per skill.
 
 ## Step 6: Axis C, repository
 
@@ -267,9 +286,10 @@ it lists for itself and offer to dispatch it, one subagent per skill.
 - `LICENSE` at the root, and every manifest `license` agrees with it. When at
   least one plugin carries a `sources.json`, every plugin copied from another
   repository does. A skill that only cites an article is authored, not copied.
-- A CI workflow runs the validator with `--strict` on every target Step 3
-  ran, including a root plugin's component directories. Consider when absent
-  or partial, quoting the fetched line that recommends it.
+- A CI workflow runs the applicable validator (`claude plugin validate --strict`
+  for Claude targets, including root-plugin component dirs; `agy plugin validate`
+  per fetched standalone or multi-tool CI guidance for Antigravity plugins).
+  Consider when absent or partial, quoting the fetched line that recommends it.
 - `CHANGELOG.md` when versions are explicit. Consider, with the quote.
 - Content the install path copies but should not ship: `.claude/*.local.md`,
   plan files, scratch, LFS-tracked files.
@@ -319,13 +339,13 @@ Report skeleton:
 Verified against sources fetched <date>:
 - <applicable source URLs, access dates, OMP revision/version and conflicts>
 
-Hosts: list Claude Code, Codex, Cursor IDE, Cursor CLI and OMP separately:
+Hosts: list Claude Code, Codex, Cursor IDE, Cursor CLI, OMP, and Antigravity (App, CLI, IDE) separately:
 - <host>: checked native | checked compatible | not targeted | Not checked: <reason>
 Effective catalog/package/provider: <classification and evidence per selected host>
 Static checks: <performed and limits>
 Installed-state inspection: <performed | not requested | unavailable, scoped reason>
 Opt-in runtime checks: <separately approved evidence | not performed>
-Validator: <Claude-format targets and exit results | skipped, reason>
+Validator: <Claude-format and Antigravity targets with exit results | skipped, reason>
 
 Blocking: N · Should fix: N · Consider: N
 <Not checked: which checks, and which fetch failed>
