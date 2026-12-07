@@ -1,2 +1,5 @@
+interface:
+  display_name: "Lefthook"
+  short_description: "Propose and verify lefthook git hooks for a repo"
 policy:
   allow_implicit_invocation: false

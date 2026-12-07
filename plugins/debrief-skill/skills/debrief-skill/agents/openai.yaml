@@ -1,2 +1,5 @@
+interface:
+  display_name: "Debrief Skill"
+  short_description: "Debrief recent skill runs from session transcripts"
 policy:
   allow_implicit_invocation: false

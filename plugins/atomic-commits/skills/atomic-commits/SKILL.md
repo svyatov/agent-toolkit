@@ -36,4 +36,4 @@ Target ~200 lines per PR. If larger, find a seam: ship refactor and feature as s
 
 ## Hook
 
-This skill includes a PostToolUse hook (`hooks/check-diff-size.sh`) that monitors diff size after Edit/Write operations and nudges when it's time to commit or open a PR.
+This skill includes a `PostToolUse` hook (`hooks/hooks.json` -> `hooks/check-diff-size.sh`) that monitors diff size after `Edit`/`Write` operations and nudges at 80+ uncommitted lines or 200+ branch diff lines on hosts that load `hooks/hooks.json` (Claude Code and manually installed Codex desktop plugins). On hosts that ignore `hooks/hooks.json` (such as OMP's Claude-plugin fallback), check `git diff --stat` periodically and follow those same thresholds directly.

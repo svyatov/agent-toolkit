@@ -1,2 +1,5 @@
+interface:
+  display_name: "Commit Branch"
+  short_description: "Commit all changes, branching off default branch first"
 policy:
   allow_implicit_invocation: false

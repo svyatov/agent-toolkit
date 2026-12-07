@@ -1,2 +1,5 @@
+interface:
+  display_name: "Verify Marketplace"
+  short_description: "Verify plugin marketplaces against live official docs"
 policy:
   allow_implicit_invocation: false

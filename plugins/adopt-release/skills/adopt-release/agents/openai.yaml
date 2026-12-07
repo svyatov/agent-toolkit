@@ -1,2 +1,5 @@
+interface:
+  display_name: "Adopt Release"
+  short_description: "Evaluate a dependency release against project usage"
 policy:
   allow_implicit_invocation: false

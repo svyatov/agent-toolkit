@@ -1,2 +1,5 @@
+interface:
+  display_name: "Dependabot Review"
+  short_description: "Review Dependabot PRs for breaking changes and impact"
 policy:
   allow_implicit_invocation: false

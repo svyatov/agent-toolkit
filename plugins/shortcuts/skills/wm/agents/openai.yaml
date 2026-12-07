@@ -1,2 +1,5 @@
+interface:
+  display_name: "Watch Merge PR"
+  short_description: "Wait for CI to pass on this PR, then squash merge"
 policy:
   allow_implicit_invocation: false

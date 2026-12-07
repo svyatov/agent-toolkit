@@ -1,2 +1,5 @@
+interface:
+  display_name: "Report Upstream"
+  short_description: "Reproduce and draft upstream bug reports or PRs"
 policy:
   allow_implicit_invocation: false

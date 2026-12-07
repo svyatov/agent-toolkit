@@ -1,2 +1,5 @@
+interface:
+  display_name: "Rewrite PR Description"
+  short_description: "Rewrite PR title and description from full diff"
 policy:
   allow_implicit_invocation: false

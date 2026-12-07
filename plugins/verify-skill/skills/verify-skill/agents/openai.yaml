@@ -1,2 +1,5 @@
+interface:
+  display_name: "Verify Skill"
+  short_description: "Verify skills against Agent Skills and host guidance"
 policy:
   allow_implicit_invocation: false

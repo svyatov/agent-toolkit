@@ -21,3 +21,12 @@ jobs:
         run: |
           claude plugin validate --strict .
           for p in plugins/*/; do claude plugin validate --strict "$p"; done
+      - name: Install Antigravity CLI
+        run: |
+          curl -fsSL https://antigravity.google/cli/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Validate Antigravity plugins
+        run: |
+          for m in plugins/*/.antigravity-plugin/plugin.json; do
+            agy plugin validate --strict "$(dirname "$(dirname "$m")")"
+          done

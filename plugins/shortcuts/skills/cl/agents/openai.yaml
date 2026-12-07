@@ -1,2 +1,5 @@
+interface:
+  display_name: "Close Issues"
+  short_description: "Close issues resolved by this branch's pull request"
 policy:
   allow_implicit_invocation: false

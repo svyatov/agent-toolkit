@@ -1,2 +1,5 @@
+interface:
+  display_name: "Explain Question"
+  short_description: "Explain the question asked and recommend an answer"
 policy:
   allow_implicit_invocation: false

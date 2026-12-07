@@ -1,2 +1,5 @@
+interface:
+  display_name: "Commit Branch Push"
+  short_description: "Commit and push, branching off default branch first"
 policy:
   allow_implicit_invocation: false

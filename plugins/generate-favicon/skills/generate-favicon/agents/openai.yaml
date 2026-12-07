@@ -1,2 +1,5 @@
+interface:
+  display_name: "Generate Favicon"
+  short_description: "Generate a minimal favicon set from SVG"
 policy:
   allow_implicit_invocation: false

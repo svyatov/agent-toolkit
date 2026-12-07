@@ -1,2 +1,5 @@
+interface:
+  display_name: "Push"
+  short_description: "Push the current branch, setting upstream if needed"
 policy:
   allow_implicit_invocation: false

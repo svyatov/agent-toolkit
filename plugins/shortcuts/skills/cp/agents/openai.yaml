@@ -1,2 +1,5 @@
+interface:
+  display_name: "Commit Push"
+  short_description: "Commit all changes on the current branch and push"
 policy:
   allow_implicit_invocation: false

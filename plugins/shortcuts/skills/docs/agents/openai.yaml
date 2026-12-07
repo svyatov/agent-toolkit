@@ -1,2 +1,5 @@
+interface:
+  display_name: "Sync Docs"
+  short_description: "Sync README, CHANGELOG, CLAUDE.md, and manifests"
 policy:
   allow_implicit_invocation: false
