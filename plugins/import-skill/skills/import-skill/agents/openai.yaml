@@ -1,2 +1,5 @@
+interface:
+  display_name: "Import Skill"
+  short_description: "Import skills from GitHub repos (copy or merge)"
 policy:
   allow_implicit_invocation: false

@@ -1,2 +1,5 @@
+interface:
+  display_name: "LLMs Visibility"
+  short_description: "Make sites and docs readable to LLMs and AI agents"
 policy:
   allow_implicit_invocation: false

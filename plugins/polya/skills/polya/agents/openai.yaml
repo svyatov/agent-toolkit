@@ -1,2 +1,5 @@
+interface:
+  display_name: "Polya"
+  short_description: "Guided problem solving with Polya's four-step method"
 policy:
   allow_implicit_invocation: false

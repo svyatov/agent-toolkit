@@ -1,2 +1,5 @@
+interface:
+  display_name: "Merge PR"
+  short_description: "Squash merge this branch's pull request now"
 policy:
   allow_implicit_invocation: false

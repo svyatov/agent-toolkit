@@ -1,2 +1,5 @@
+interface:
+  display_name: "Fix CI"
+  short_description: "Diagnose failing CI, fix, push, and watch rerun"
 policy:
   allow_implicit_invocation: false

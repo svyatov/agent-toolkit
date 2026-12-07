@@ -1,2 +1,5 @@
+interface:
+  display_name: "Cut Release"
+  short_description: "Cut a tagged release from the Unreleased changelog"
 policy:
   allow_implicit_invocation: false

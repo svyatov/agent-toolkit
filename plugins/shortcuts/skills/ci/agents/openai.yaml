@@ -1,2 +1,5 @@
+interface:
+  display_name: "CI Status"
+  short_description: "Report CI status for the current branch or PR"
 policy:
   allow_implicit_invocation: false

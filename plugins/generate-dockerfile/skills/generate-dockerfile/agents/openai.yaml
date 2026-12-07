@@ -1,2 +1,5 @@
+interface:
+  display_name: "Generate Dockerfile"
+  short_description: "Generate optimized, multi-stage Dockerfiles"
 policy:
   allow_implicit_invocation: false

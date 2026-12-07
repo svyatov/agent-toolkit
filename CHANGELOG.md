@@ -10,7 +10,8 @@ Each plugin carries its own version in `plugins/<name>/.claude-plugin/plugin.jso
 - Add a native Codex catalog at `.agents/plugins/marketplace.json` and a Codex install section in the README.
 - Add `renames` for the ten plugin names removed since the `leo` bundle was split, so old installs migrate instead of failing.
 - Point the catalog `$schema` at SchemaStore and move `description` to the top level.
-- Add a CI workflow that runs `claude plugin validate --strict` on the catalog and every plugin.
+- Add a CI workflow that runs `claude plugin validate --strict` on the catalog and every plugin, and `agy plugin validate --strict` on plugins with `.antigravity-plugin/plugin.json`.
+- Align trailing periods across all 21 `README.md` skill descriptions so they match `plugin.json` and `.claude-plugin/marketplace.json` verbatim.
 - Rename the marketplace from `leo-toolkit` to `svyatov-agent-toolkit` in both catalogs. Existing registrations keep working under the old name; the README documents how to switch.
 - Remove `command-creator`. Claude Code merged custom commands into skills and its docs now call `.claude/commands/` the older format, so the skill taught a superseded layout and referenced tools that no longer exist under those names. The name is mapped to `null` in `renames`.
 - Group the README skills table into five sections (Delivery, Code and design, Web, Skills and marketplace, Writing) and set each catalog entry's `category` to the matching slug (`delivery`, `code-design`, `web`, `skill-tooling`, `writing`) in both catalogs.
@@ -21,6 +22,7 @@ Each plugin carries its own version in `plugins/<name>/.claude-plugin/plugin.jso
 
 - Add `$schema` to every `plugin.json` (patch bump on each).
 - Every slash-only skill (all except astro) gains `agents/openai.yaml` with `allow_implicit_invocation: false`, so Codex also waits for an explicit `$skill` call instead of triggering on a matching prompt (patch bump on each).
+- Every `agents/openai.yaml` (40 skills across 19 plugins) gains `interface.display_name` and `interface.short_description` to satisfy OpenAI plugin submission validation (patch bump on each, keeping `.antigravity-plugin/plugin.json` in sync on `verify-marketplace` and `verify-skill`).
 - astro 1.2.1, generate-favicon, grill-me, llms-visibility: manifest description now matches the catalog and README wording.
 - browser-compat 2.0.1, generate-favicon 1.0.7, grill-me 1.0.7, humanizer 2.1.4, improve-architecture 1.1.4, llms-visibility 1.0.6, prior-art 1.0.4, verify-marketplace 1.0.3, verify-skill 1.2.1: the `SKILL.md` description is now the one-line catalog summary. These skills are slash-only, so Claude Code keeps the description out of context and Codex never matches on it, and the trigger lists they carried did nothing.
 
@@ -33,6 +35,7 @@ Each plugin carries its own version in `plugins/<name>/.claude-plugin/plugin.jso
 
 - 1.0.0: new skill imported from [thoughtbot/atomic-commits-plugin](https://github.com/thoughtbot/atomic-commits-plugin) (MIT). Guides work in atomic commits (pass CI, deployable, no dead code), one type of work per commit, PRs near 200 lines, and ships the upstream PostToolUse hook that nudges after Edit/Write when the uncommitted diff reaches 80 lines or the branch diff reaches 200. The hook also counts untracked files, and the staging step drops the interactive `git add --patch`.
 - 1.0.1: the hook command quotes `${CLAUDE_PLUGIN_ROOT}`, so a plugin path with a space no longer splits the command. `claude plugin validate --strict` fails on the unquoted form.
+- 1.0.3: document that the `hooks/hooks.json` diff-size nudge runs on hosts that load it (Claude Code and Codex desktop) and tell agents on other hosts (such as OMP) to apply the 80/200-line thresholds directly.
 - 1.0.2: the hook nudges once per 100-line step instead of after every Edit/Write past the threshold: the uncommitted diff at 80, 180, 280 lines, and the branch diff at 200, 300, 400 once the branch has commits. The last step is stored in `.git/atomic-commits-step` and follows the diff down, so a commit resets it and the next crossing nudges again. One session had drawn 156 nudges.
 
 ### browser-compat

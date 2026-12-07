@@ -1,2 +1,5 @@
+interface:
+  display_name: "Prior Art"
+  short_description: "Check arXiv prior art before non-trivial design"
 policy:
   allow_implicit_invocation: false

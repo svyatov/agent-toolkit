@@ -1,2 +1,5 @@
+interface:
+  display_name: "Browser QA"
+  short_description: "Check web pages in a real browser across viewports"
 policy:
   allow_implicit_invocation: false

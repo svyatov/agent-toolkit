@@ -1,2 +1,5 @@
+interface:
+  display_name: "Commit Local Merge Push"
+  short_description: "Commit, squash merge current branch into main, and push"
 policy:
   allow_implicit_invocation: false

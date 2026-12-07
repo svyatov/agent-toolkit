@@ -1,2 +1,5 @@
+interface:
+  display_name: "Browser Compat"
+  short_description: "Audit frontend code for cross-browser and mobile bugs"
 policy:
   allow_implicit_invocation: false

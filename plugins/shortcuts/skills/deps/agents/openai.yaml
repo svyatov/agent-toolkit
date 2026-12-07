@@ -1,2 +1,5 @@
+interface:
+  display_name: "Update Dependencies"
+  short_description: "Update outdated dependencies, run checks, and commit"
 policy:
   allow_implicit_invocation: false

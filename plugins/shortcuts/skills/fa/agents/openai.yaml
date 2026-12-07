@@ -1,2 +1,5 @@
+interface:
+  display_name: "Fix All Findings"
+  short_description: "Apply every finding from the latest review or audit"
 policy:
   allow_implicit_invocation: false

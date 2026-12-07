@@ -1,2 +1,5 @@
+interface:
+  display_name: "Humanizer"
+  short_description: "Remove signs of AI-generated writing from prose"
 policy:
   allow_implicit_invocation: false

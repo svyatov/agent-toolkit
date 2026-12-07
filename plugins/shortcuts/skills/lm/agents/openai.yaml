@@ -1,2 +1,5 @@
+interface:
+  display_name: "Local Merge"
+  short_description: "Squash merge a local branch into main"
 policy:
   allow_implicit_invocation: false

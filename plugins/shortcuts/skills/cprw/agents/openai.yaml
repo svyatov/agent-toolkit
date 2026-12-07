@@ -1,2 +1,5 @@
+interface:
+  display_name: "Commit PR Watch Merge"
+  short_description: "Commit, push, open PR, wait for CI, and squash merge"
 policy:
   allow_implicit_invocation: false

@@ -1,2 +1,5 @@
+interface:
+  display_name: "Lint Fix"
+  short_description: "Run all linters, formatters, and typechecks to zero"
 policy:
   allow_implicit_invocation: false
